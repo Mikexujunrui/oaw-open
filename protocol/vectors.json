@@ -1,0 +1,102 @@
+{
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/api/me",
+      "bodyHex": "",
+      "time": 1700000000000,
+      "nonce": "00000000-0000-4000-8000-000000000000",
+      "expected": "GET\n/api/me\n1700000000000\n00000000-0000-4000-8000-000000000000\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "method": "GET",
+      "path": "/api/events?room=demo&q=%E9%A3%9F%20%2B&after=3",
+      "bodyHex": "",
+      "time": 1700000089999,
+      "nonce": "00000000-0000-4000-8000-000000000001",
+      "expected": "GET\n/api/events?room=demo&q=%E9%A3%9F%20%2B&after=3\n1700000089999\n00000000-0000-4000-8000-000000000001\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "method": "POST",
+      "path": "/api/messages",
+      "bodyHex": "7b22726f6f6d223a2264656d6f222c2274657874223a22e4bda0e5a5bd222c22726571756573744964223a227231227d",
+      "time": 1700000090000,
+      "nonce": "00000000-0000-4000-8000-000000000002",
+      "expected": "POST\n/api/messages\n1700000090000\n00000000-0000-4000-8000-000000000002\ne3029d688f13d469d8269d8a5c2afc373dc21cb2ea9ea5f79a3e856a98cc6a33"
+    },
+    {
+      "method": "POST",
+      "path": "/api/files/part",
+      "bodyHex": "0001ff0a0d",
+      "time": 0,
+      "nonce": "00000000-0000-4000-8000-000000000003",
+      "expected": "POST\n/api/files/part\n0\n00000000-0000-4000-8000-000000000003\n5b6fdfa7ac1e318093e41852f0f33aabecd738897d18e22fc5024ae0e7345662"
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "body": "{\"event\":9}",
+      "result": {
+        "event": 9
+      }
+    },
+    {
+      "status": 200,
+      "body": "{\"text\":\"你好\"}",
+      "result": {
+        "text": "你好"
+      }
+    },
+    {
+      "status": 200,
+      "body": "[]",
+      "error": "invalid_response"
+    },
+    {
+      "status": 200,
+      "body": "html",
+      "error": "invalid_response"
+    },
+    {
+      "status": 301,
+      "body": "{\"error\":\"untrusted\"}",
+      "error": "http"
+    },
+    {
+      "status": 400,
+      "body": "{\"error\":\"untrusted\"}",
+      "error": "http"
+    },
+    {
+      "status": 401,
+      "body": "{\"error\":\"untrusted\"}",
+      "error": "http"
+    },
+    {
+      "status": 403,
+      "body": "{\"error\":\"untrusted\"}",
+      "error": "http"
+    },
+    {
+      "status": 404,
+      "body": "{\"error\":\"untrusted\"}",
+      "error": "http"
+    },
+    {
+      "status": 409,
+      "body": "{\"error\":\"untrusted\"}",
+      "error": "http"
+    },
+    {
+      "status": 429,
+      "body": "{\"error\":\"untrusted\"}",
+      "error": "http"
+    },
+    {
+      "status": 503,
+      "body": "{\"error\":\"untrusted\"}",
+      "error": "http"
+    }
+  ]
+}
